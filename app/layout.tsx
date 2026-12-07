@@ -9,13 +9,20 @@ const dmSans = DM_Sans({
 })
 
 export const metadata: Metadata = {
-  title: 'Anjali Zalani: Immersive Experience Designer',
-  description: 'I design experiences you can step inside. XR, spatial computing, interactive installations, and creative technology. Student at USC Iovine and Young Academy.',
+  metadataBase: new URL('https://anjalizalani.com'),
+  title: 'Anjali Zalani: Technical Producer & XR Developer',
+  description: 'I produce and build experiences you can step inside: Apple Vision Pro apps, interactive installations and XR. VP of Operations at Terra Labs, USC Iovine and Young Academy. Looking for Summer 2027 internships.',
   openGraph: {
-    title: 'Anjali Zalani: Immersive Experience Designer',
-    description: 'XR, spatial computing, interactive installations.',
+    title: 'Anjali Zalani: Technical Producer & XR Developer',
+    description: 'Apple Vision Pro apps, interactive installations and XR. Looking for Summer 2027 internships.',
     url: 'https://anjalizalani.com',
     siteName: 'Anjali Zalani',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Anjali Zalani: Technical Producer & XR Developer',
+    description: 'Apple Vision Pro apps, interactive installations and XR.',
   },
 }
 

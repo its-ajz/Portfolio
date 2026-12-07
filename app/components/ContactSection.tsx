@@ -6,6 +6,7 @@ const LINKS = [
   { label: 'Email', value: 'anjali.zalani@icloud.com', href: 'mailto:anjali.zalani@icloud.com' },
   { label: 'LinkedIn', value: 'linkedin.com/in/anjali-zalani/', href: 'https://www.linkedin.com/in/anjali-zalani/' },
   { label: 'GitHub', value: 'github.com/its-ajz', href: 'https://github.com/its-ajz' },
+  { label: 'Resume', value: 'View PDF', href: '/Anjali-Zalani-Resume.pdf' },
 ]
 
 export default function ContactSection({ scrollT }: { scrollT: number }) {
@@ -25,10 +26,10 @@ export default function ContactSection({ scrollT }: { scrollT: number }) {
     }}>
       <p style={{
         fontSize: '11px', color: '#00E5FF',
-        letterSpacing: '0.2em', textTransform: 'uppercase',
+        letterSpacing: '0.01em', textTransform: 'none',
         marginBottom: '20px', fontFamily: 'var(--font-dm-sans)',
       }}>
-        Let's work together
+        Open to Summer 2027 internships
       </p>
 
       <h2 style={{
@@ -82,7 +83,7 @@ export default function ContactSection({ scrollT }: { scrollT: number }) {
           >
             <span style={{
               fontSize: '9px', color: 'rgba(255,255,255,0.85)', fontWeight: 500,
-              letterSpacing: '0.15em', textTransform: 'uppercase',
+              letterSpacing: '0.01em', textTransform: 'none',
               fontFamily: 'var(--font-dm-sans)',
             }}>
               {label}

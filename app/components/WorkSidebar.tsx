@@ -52,7 +52,7 @@ export default function WorkSidebar({ scrollT }: { scrollT: number }) {
           }} />
           <p style={{
             fontSize: '10px', color,
-            letterSpacing: '0.2em', textTransform: 'uppercase',
+            letterSpacing: '0.01em', textTransform: 'none',
             fontFamily: 'var(--font-dm-sans)',
           }}>
             {zone.label}
@@ -73,7 +73,11 @@ export default function WorkSidebar({ scrollT }: { scrollT: number }) {
             return (
               <div
                 key={project.id}
+                role="button"
+                tabIndex={0}
+                aria-label={`Open ${project.title}`}
                 onClick={() => open(project)}
+                onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(project) } }}
                 style={{
                   flexShrink: 0,
                   width: '140px',
@@ -118,7 +122,7 @@ export default function WorkSidebar({ scrollT }: { scrollT: number }) {
     }}>
       <p style={{
         fontSize: '10px', color,
-        letterSpacing: '0.2em', textTransform: 'uppercase',
+        letterSpacing: '0.01em', textTransform: 'none',
         fontFamily: 'var(--font-dm-sans)', marginBottom: '4px',
       }}>
         {zone.label}
@@ -128,7 +132,11 @@ export default function WorkSidebar({ scrollT }: { scrollT: number }) {
         return (
           <div
             key={project.id}
+            role="button"
+            tabIndex={0}
+            aria-label={`Open ${project.title}`}
             onClick={() => open(project)}
+            onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(project) } }}
             style={{
               display: 'flex', gap: '10px', alignItems: 'flex-start',
               background: 'rgba(2,8,24,0.88)',

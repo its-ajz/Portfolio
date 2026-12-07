@@ -53,8 +53,8 @@ export default function SectionNav({ scrollT }: { scrollT: number }) {
             {!isMobile && (
               <span style={{
                 fontSize: '9px',
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
+                letterSpacing: '0.01em',
+                textTransform: 'none',
                 fontFamily: 'var(--font-dm-sans)',
                 color: isActive ? 'rgba(255,255,255,0.75)' : 'rgba(255,255,255,0.2)',
                 transition: 'color 0.3s',
