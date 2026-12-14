@@ -17,7 +17,15 @@ export default function IntroScreen({
   const isMobile = useIsMobile()
 
   useEffect(() => {
-    const t = setTimeout(() => setPhase('visible'), 400)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Enter' || e.key === ' ') document.getElementById('intro-enter')?.click()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  useEffect(() => {
+    const t = setTimeout(() => setPhase('visible'), 50)
     return () => clearTimeout(t)
   }, [])
 
@@ -25,11 +33,15 @@ export default function IntroScreen({
     if (phase !== 'visible') return
     setPhase('leaving')
     onClickStart()
-    setTimeout(onEnter, 1200)
+    setTimeout(onEnter, 600)
   }
 
   return (
     <div
+      id="intro-enter"
+      role="button"
+      tabIndex={0}
+      aria-label="Enter portfolio"
       onClick={enter}
       style={{
         position: 'fixed', inset: 0,
@@ -39,7 +51,7 @@ export default function IntroScreen({
         zIndex: 1000,
         cursor: phase === 'visible' ? 'pointer' : 'default',
         opacity: phase === 'leaving' ? 0 : 1,
-        transition: 'opacity 1.2s ease',
+        transition: 'opacity 0.6s ease',
         userSelect: 'none',
         padding: '24px',
       }}
@@ -55,7 +67,7 @@ export default function IntroScreen({
       <div style={{
         fontSize: 'clamp(28px, 5.5vw, 68px)',
         fontWeight: 300, color: 'white',
-        letterSpacing: '0.2em', textTransform: 'uppercase',
+        letterSpacing: '0.01em', textTransform: 'none',
         fontFamily: 'var(--font-dm-sans)',
         textAlign: 'center',
         opacity: phase === 'visible' ? 1 : 0,
@@ -90,13 +102,13 @@ export default function IntroScreen({
       <div style={{
         fontSize: 'clamp(10px, 1.2vw, 13px)',
         color: '#00E5FF',
-        letterSpacing: '0.35em', textTransform: 'uppercase',
+        letterSpacing: '0.01em', textTransform: 'none',
         fontFamily: 'var(--font-dm-sans)',
         textAlign: 'center',
         opacity: phase === 'visible' ? 0.7 : 0,
         transition: 'opacity 1.2s ease 0.4s',
       }}>
-        XR · Installation · Interaction Design
+        Technical producer · XR developer · Experience designer
       </div>
 
       <div style={{
@@ -109,11 +121,11 @@ export default function IntroScreen({
         <p style={{
           fontSize: isMobile ? '13px' : '15px',
           color: 'rgba(255,255,255,0.3)',
-          letterSpacing: '0.15em', textTransform: 'uppercase',
+          letterSpacing: '0.01em', textTransform: 'none',
           fontFamily: 'var(--font-dm-sans)',
           textAlign: 'center',
         }}>
-          {isMobile ? 'Click to enter' : 'Click to enter'}
+          {isMobile ? 'Tap to enter' : 'Click or press Enter'}
         </p>
       </div>
 

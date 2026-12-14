@@ -30,7 +30,7 @@ export default function ZoneIndicator({ scrollT }: { scrollT: number }) {
         background: 'rgba(2,8,24,0.65)',
         backdropFilter: 'blur(10px)',
         fontSize: '10px', color: 'rgba(255,255,255,0.55)',
-        letterSpacing: '0.18em', textTransform: 'uppercase',
+        letterSpacing: '0.01em', textTransform: 'none',
         fontFamily: 'var(--font-dm-sans)', whiteSpace: 'nowrap',
       }}>
         {zone.label}

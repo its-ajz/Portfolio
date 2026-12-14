@@ -46,13 +46,13 @@ if (isMobile) {
           <div style={{ fontSize: '18px', fontWeight: 300, color: 'white', fontFamily: 'var(--font-dm-sans)' }}>
             Anjali Zalani
           </div>
-          <div style={{ fontSize: '10px', color: '#00E5FF', letterSpacing: '0.1em', textTransform: 'uppercase', fontFamily: 'var(--font-dm-sans)' }}>
-            Immersive Experience Designer
+          <div style={{ fontSize: '10px', color: '#00E5FF', letterSpacing: '0.01em', textTransform: 'none', fontFamily: 'var(--font-dm-sans)' }}>
+            Technical Producer & XR Developer
           </div>
         </div>
       </div>
       <p style={{ fontSize: '12px', color: 'rgba(255,255,255,0.55)', lineHeight: 1.6, fontFamily: 'var(--font-dm-sans)' }}>
-        I design experiences you can step inside: from Apple Vision Pro spatial systems to large-scale physical installations. Student at USC's Iovine and Young Academy. Studying Arts,Technology, and the Business of Innovation with a minor in AI Applications.
+        I produce and build experiences you can step inside, from Apple Vision Pro apps to festival installations. VP of Operations at Terra Labs. Sophomore at USC's Iovine and Young Academy (art, tech and business, plus an AI minor). Looking for Summer 2027 internships in technical production, product and XR.
       </p>
     </div>
   )
@@ -91,8 +91,8 @@ if (isMobile) {
       <p style={{
         fontSize: isMobile ? '10px' : '11px',
         color: '#00E5FF',
-        letterSpacing: '0.2em',
-        textTransform: 'uppercase',
+        letterSpacing: '0.01em',
+        textTransform: 'none',
         marginBottom: '16px',
         fontFamily: 'var(--font-dm-sans)',
       }}>
@@ -114,12 +114,12 @@ if (isMobile) {
       <p style={{
         fontSize: isMobile ? '12px' : '13px',
         color: '#00E5FF',
-        letterSpacing: '0.12em',
-        textTransform: 'uppercase',
+        letterSpacing: '0.01em',
+        textTransform: 'none',
         marginBottom: '24px',
         fontFamily: 'var(--font-dm-sans)',
       }}>
-        Immersive Experience Designer
+        Technical Producer & XR Developer
       </p>
 
       <div style={{
@@ -136,7 +136,7 @@ if (isMobile) {
         marginBottom: '16px',
         fontFamily: 'var(--font-dm-sans)',
       }}>
-        I design experiences you can step inside. From Apple Vision Pro spatial systems to large-scale physical installations, I work at the intersection of digital and physical: building environments that respond, react, and stay with you.
+        I produce and build experiences you can step inside. Apple Vision Pro apps, a sensor-driven festival installation, a kinetic flower wall at Terra Labs where I was the PM. I’m the person who gets hardware, software and design to the same deadline (and I still like getting my hands on the build).
       </p>
 
       <p style={{
@@ -145,8 +145,23 @@ if (isMobile) {
         lineHeight: 1.75,
         fontFamily: 'var(--font-dm-sans)',
         }}>
-        Student at USC's Iovine and Young Academy studying Arts, Technology, and the Business of Innovation with a minor in AI Applications. Currently exploring immersive VR worlds, spatial design, and interactive storytelling. Open to internships and collaborations in XR and experience design.
+        Sophomore at USC's Iovine and Young Academy, studying Arts, Technology, and the Business of Innovation with a minor in AI Applications. VP of Operations at Terra Labs, USC's immersive prototyping club. Looking for Summer 2027 internships in technical production, product and XR.
         </p>
+
+      <a
+        href="/Anjali-Zalani-Resume.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{
+          display: 'inline-block', marginTop: '20px',
+          padding: '10px 18px', borderRadius: '8px',
+          border: '1px solid rgba(0,229,255,0.4)',
+          color: '#00E5FF', fontSize: '13px', textDecoration: 'none',
+          fontFamily: 'var(--font-dm-sans)',
+        }}
+      >
+        View resume (PDF)
+      </a>
     </div>
   )
 }

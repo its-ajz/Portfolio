@@ -43,8 +43,8 @@ export default function NavBar({ scrollT }: { scrollT: number }) {
   const logoStyle: React.CSSProperties = {
     background: 'none', border: 'none',
     color: 'white', fontSize: '13px',
-    fontWeight: 500, letterSpacing: '0.14em',
-    textTransform: 'uppercase', cursor: 'pointer',
+    fontWeight: 500, letterSpacing: '0.01em',
+    textTransform: 'none', cursor: 'pointer',
     fontFamily: 'var(--font-dm-sans)',
   }
 
@@ -70,8 +70,8 @@ export default function NavBar({ scrollT }: { scrollT: number }) {
               onClick={() => jumpTo(pos)}
               style={{
                 background: 'none', border: 'none',
-                fontSize: '11px', letterSpacing: '0.12em',
-                textTransform: 'uppercase', cursor: 'pointer',
+                fontSize: '11px', letterSpacing: '0.01em',
+                textTransform: 'none', cursor: 'pointer',
                 fontFamily: 'var(--font-dm-sans)',
                 color: active === name ? '#00E5FF' : 'rgba(255,255,255,0.45)',
                 transition: 'color 0.2s',
@@ -80,6 +80,19 @@ export default function NavBar({ scrollT }: { scrollT: number }) {
               {name}
             </button>
           ))}
+          <a
+            href="/Anjali-Zalani-Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              fontSize: '11px', letterSpacing: '0.01em', textDecoration: 'none',
+              fontFamily: 'var(--font-dm-sans)', color: '#00E5FF',
+              border: '1px solid rgba(0,229,255,0.4)', borderRadius: '6px',
+              padding: '2px 10px',
+            }}
+          >
+            Resume
+          </a>
         </div>
       )}
 
@@ -114,6 +127,17 @@ export default function NavBar({ scrollT }: { scrollT: number }) {
               {name}
             </button>
           ))}
+          <a
+            href="/Anjali-Zalani-Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              color: '#00E5FF', fontSize: '15px', textDecoration: 'none',
+              fontFamily: 'var(--font-dm-sans)',
+            }}
+          >
+            Resume
+          </a>
         </div>
       )}
     </nav>

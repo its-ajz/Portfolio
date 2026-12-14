@@ -37,8 +37,8 @@ export default function OnboardingHint({ onDismiss }: { onDismiss: () => void })
       <p style={{
         fontSize: isMobile ? '14px' : '16px',
         color: 'rgba(255,255,255,0.7)',
-        letterSpacing: '0.12em',
-        textTransform: 'uppercase',
+        letterSpacing: '0.01em',
+        textTransform: 'none',
         fontFamily: 'var(--font-dm-sans)',
         marginBottom: '28px',
         textAlign: 'center',
@@ -70,8 +70,8 @@ export default function OnboardingHint({ onDismiss }: { onDismiss: () => void })
       <p style={{
         fontSize: '10px',
         color: 'rgba(255,255,255,0.25)',
-        letterSpacing: '0.15em',
-        textTransform: 'uppercase',
+        letterSpacing: '0.01em',
+        textTransform: 'none',
         fontFamily: 'var(--font-dm-sans)',
         animation: 'fadeHint 3s ease-in-out infinite',
       }}>

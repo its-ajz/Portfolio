@@ -25,7 +25,7 @@ export default function ScrollHint() {
     }}>
       <span style={{
         fontSize: '11px', color: 'rgba(255,255,255,0.5)',
-        letterSpacing: '0.2em', textTransform: 'uppercase',
+        letterSpacing: '0.01em', textTransform: 'none',
         fontFamily: 'var(--font-dm-sans)',
       }}>
         Scroll to explore
