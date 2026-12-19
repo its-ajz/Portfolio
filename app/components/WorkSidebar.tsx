@@ -6,9 +6,8 @@ import { ALL_PROJECTS, ZONE_COLORS, ProjectData } from '../data/project'
 const ZONES = [
   { label: 'XR & Spatial',     category: 'xr',           start: 0.20, end: 0.40 },
   { label: 'Installations',    category: 'installation', start: 0.40, end: 0.55 },
-  { label: 'UI / UX',          category: 'uiux',         start: 0.55, end: 0.65 },
-  { label: 'Art',              category: 'art',          start: 0.65, end: 0.78 },
-  { label: 'Research & Other', category: 'research',     start: 0.78, end: 0.90 },
+  { label: 'UI / UX',          category: 'uiux',         start: 0.55, end: 0.70 },
+  { label: 'Research & Other', category: 'research',     start: 0.70, end: 0.90 },
 ]
 
 export default function WorkSidebar({ scrollT }: { scrollT: number }) {

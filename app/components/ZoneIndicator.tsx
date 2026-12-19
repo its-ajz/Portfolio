@@ -3,9 +3,8 @@
 const ZONES = [
   { label: 'XR & Spatial Computing', start: 0.20, end: 0.40 },
   { label: 'Installations',          start: 0.40, end: 0.55 },
-  { label: 'UI / UX',                start: 0.55, end: 0.65 },
-  { label: 'Art',                    start: 0.65, end: 0.78 },
-  { label: 'Research & Other',       start: 0.78, end: 0.90 },
+  { label: 'UI / UX',                start: 0.55, end: 0.70 },
+  { label: 'Research & Other',       start: 0.70, end: 0.90 },
 ]
 
 export default function ZoneIndicator({ scrollT }: { scrollT: number }) {

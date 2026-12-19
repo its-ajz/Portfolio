@@ -8,13 +8,12 @@ const SECTIONS = [
   { name: 'XR',            pos: 0.22 },
   { name: 'Installations', pos: 0.42 },
   { name: 'UI / UX',       pos: 0.57 },
-  { name: 'Art',           pos: 0.67 },
+  { name: 'Research',      pos: 0.72 },
   { name: 'Contact',       pos: 0.92 },
 ]
 const MOBILE_SECTIONS = [
   { name: 'About',   pos: 0.09 },
   { name: 'Work',    pos: 0.20 },
-  { name: 'Art',     pos: 0.65 },
   { name: 'Contact', pos: 0.90 },
 ]
 

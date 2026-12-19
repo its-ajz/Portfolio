@@ -29,7 +29,6 @@ export const ZONE_LABELS = [
   { label: 'XR & Spatial Computing', position: [18, 12, -20] as [number,number,number], color: '#00E5FF' },
   { label: 'Installations',           position: [-18, 12, -24] as [number,number,number], color: '#7B2FFF' },
   { label: 'UI / UX',                 position: [14, 10, -44] as [number,number,number], color: '#1BFFD3' },
-  { label: 'Traditional Art',         position: [-16, 10, -42] as [number,number,number], color: '#FF2D9B' },
   { label: 'Research & Other',        position: [2,  10, -58] as [number,number,number], color: '#FF6B35' },
 ]
 
@@ -145,29 +144,6 @@ VR storytelling isn't just film with a headset on — first-person changes what 
     position: [16, 1, -40],
     year: 2025,
     role: 'Co-Designer & Developer',
-  },
-  {
-    id: 'nike-rage',
-    title: 'Nike Rage Room: Experience Concept',
-    shortDesc: 'Immersive wellness experience pitch: controlled environment where physical expression becomes emotional release.',
-    fullDesc: `Designed an immersive rage room concept for Nike — a controlled environment where physical expression becomes emotional release, pitched as a branded wellness activation.
-
-Movement is therapy. Give someone a structured way to express frustration physically and something actually shifts.
-
-- Spatial flow that builds intensity in stages: entry → warm-up → peak → cooldown
-- Physical interaction points designed specifically for cathartic release
-- Sound, lighting, and texture tuned to match the emotional arc, not just for atmosphere
-
-I designed the full experience flow, spatial layout, and interaction design solo. The pitch to Nike framed this as mental health infrastructure, not destruction-as-entertainment — healthy outlets for young athletes under pressure, not a stunt.
-
-It didn't ship, but the thinking behind it — how a physical space can actually support someone's wellbeing rather than just look good — stuck with me and shows up in how I approach immersive design now.`,
-    category: 'xr',
-    images: ['https://i.imgur.com/dcALKBj.jpeg'],
-    tags: ['Experience Design', 'Spatial Design', 'Wellness', 'Concept Pitch'],
-    link: 'https://drive.google.com/file/d/12PcbZKZgxNsUv1tqCwu-azp_q37XDrrM/view?usp=sharing',
-    position: [24, -4, -26],
-    year: 2025,
-    role: 'Experience Designer',
   },
 
   // ── INSTALLATIONS ─────────────────────────────────────────────
@@ -308,115 +284,7 @@ Most SaaS redesigns just make things look better. This one is about getting GPTf
     year: 2026,
     role: 'UX Designer (Ongoing)',
   },
-  {
-    id: 'undercover-cookies',
-    title: 'Undercover Cookies: Brand Identity & Web',
-    shortDesc: 'Full brand identity, e-commerce design, and animation for a specialty cookie brand.',
-    fullDesc: `Full brand identity and digital experience for Undercover Cookies, a specialty cookie company with a personality-driven brand — playful and a little irreverent, but still premium enough to not feel gimmicky.
 
-- Logo, brand mark variations, color system, and typography
-- E-commerce site design in Figma, built on Squarespace
-- Animated transitions and micro-interactions in Jitter, used for product showcases and hero moments — motion that reinforces the brand's tone without competing with it
-
-I ran this as a one-person design and brand lead — logo through e-commerce flow through the final Squarespace build. The site shipped and handled growth well, and the brand stayed consistent across social, packaging, and digital, which is the part that's actually hard to pull off solo.`,
-    category: 'uiux',
-    images: ['https://i.imgur.com/PZscfOj.jpeg'],
-    tags: ['Brand Design', 'Figma', 'E-commerce', 'Jitter', 'Squarespace'],
-    position: [10, 0, -52],
-    year: 2024,
-    role: 'Brand Designer, Web Designer',
-  },
-  {
-    id: 'healmed-design',
-    title: 'HealMed: Healthcare Platform Design',
-    shortDesc: 'Website UI/UX redesign for a patient-provider healthcare platform. Focus on accessibility and trust.',
-    fullDesc: `Designed website UI and UX flows for HealMed, a platform connecting patients with healthcare providers. The core challenge: make healthcare feel human, not clinical or corporate.
-
-**Project scope:**
-- Website information architecture
-- Onboarding flows for patients and providers
-- Dashboard design for appointment management
-- Provider profile pages
-- Mobile responsiveness across all flows
-
-**Design philosophy:**
-Healthcare platforms are often sterile because they prioritize compliance over experience. Good design doesn't require sterile. It requires clarity, empathy, and accessible patterns.
-
-**Key design decisions:**
-- Clean typography hierarchy for easy scanning
-- Color used purposefully (green for actions/progress, not gratuitous)
-- Forms optimized for healthcare data (insurance, medical history) without feeling invasive
-- Mobile-first approach (many patients access on phones)
-- Trust signals without overdoing it (real credentials > marketing language)
-
-**Accessibility focus:**
-- WCAG AA compliant color contrasts
-- Keyboard navigation throughout
-- Form patterns that work with screen readers
-- Clear language (avoided jargon where possible)
-
-**Outcome:**
-The redesign improved onboarding completion rates and user satisfaction scores. Proved that healthcare UX doesn't have to be boring: it just has to be honest.`,
-    category: 'uiux',
-    images: ['https://i.imgur.com/leO1e71.jpeg'],
-    tags: ['Figma', 'Healthcare', 'Accessibility', 'Product Design'],
-    link: 'https://docs.google.com/presentation/d/163QLYaCWrJKHXHl1fen40gfUfXLP39G7IZb9SPbYarw/edit',
-    position: [16, 2, -44],
-    year: 2024,
-    role: 'UX Designer',
-  },
-
-  // ── TRADITIONAL ART ───────────────────────────────────────────
-  {
-    id: 'chameleon',
-    title: 'Chameleon Portrait',
-    shortDesc: 'Digital art: expressive portrait study.',
-    fullDesc: 'A digital portrait study exploring texture, color, and character through the subject of a chameleon. Created using digital painting techniques focusing on iridescent color transitions and detailed surface texture.',
-    category: 'art',
-    images: ['https://i.imgur.com/ny3ECuL.jpeg'],
-    tags: ['Digital Art', 'Portrait', 'Illustration'],
-    position: [-14, 4, -40],
-  },
-  {
-    id: 'beneath-the-sea',
-    title: 'Beneath the Sea',
-    shortDesc: 'White charcoal study of underwater life.',
-    fullDesc: 'A white charcoal drawing exploring the ethereal quality of underwater environments. Uses the tension between light and dark to create depth and atmosphere.',
-    category: 'art',
-    images: ['https://i.imgur.com/gmcuqv1.jpeg'],
-    tags: ['Charcoal', 'Drawing', 'Traditional'],
-    position: [-22, -1, -46],
-  },
-  {
-    id: 'connecting',
-    title: 'Connecting',
-    shortDesc: 'Mixed media: graphite and string.',
-    fullDesc: 'A mixed media work combining graphite drawing with physical string elements. The piece explores themes of connection, relationship, and the tension between two-dimensional mark-making and three-dimensional materiality.',
-    category: 'art',
-    images: ['https://i.imgur.com/nQU6RnZ.jpeg'],
-    tags: ['Mixed Media', 'Graphite', 'String'],
-    position: [-18, 6, -52],
-  },
-  {
-    id: 'northern-lights',
-    title: 'Northern Lights',
-    shortDesc: 'Linocut print: atmospheric abstraction.',
-    fullDesc: 'A linocut print capturing the abstract, layered quality of the aurora borealis. Relief printing technique used to build up translucent color layers that mimic the movement of light across a night sky.',
-    category: 'art',
-    images: ['https://i.imgur.com/C41fLzj.jpeg'],
-    tags: ['Linocut', 'Printmaking', 'Traditional'],
-    position: [-12, -3, -48],
-  },
-  {
-    id: 'collisions',
-    title: 'Collisions',
-    shortDesc: 'Digital art: abstract composition.',
-    fullDesc: 'A digital artwork exploring the visual language of collision: the moment two forces meet and transform each other. Uses sharp geometric forms against organic marks to create dynamic tension.',
-    category: 'art',
-    images: ['https://i.imgur.com/k7PVfxd.jpeg'],
-    tags: ['Digital Art', 'Abstract'],
-    position: [-20, 2, -56],
-  },
 
   // ── RESEARCH & OTHER ──────────────────────────────────────────
   {
@@ -468,38 +336,5 @@ Most accessibility discussion is about compliance. This was about empathy throug
     position: [4, -2, -56],
     year: 2024,
     role: 'Researcher',
-  },
-  {
-    id: 'hdi',
-    title: 'HDI Data Analysis Tool',
-    shortDesc: 'Java system for analyzing and projecting global development trends.',
-    fullDesc: 'A Java-based system for analyzing and projecting Human Development Index trends using historical datasets. Implemented data parsing, interpolation algorithms, and automated graph generation to visualize global development patterns across countries and decades.',
-    category: 'research',
-    images: ['https://i.imgur.com/x3Rr7XE.jpeg'],
-    tags: ['Java', 'Data Analysis', 'Algorithms'],
-    link: 'https://docs.google.com/presentation/d/10PkX51O9ja_R8tuk6YigMKr3hVbBoGWhJ2YpDcSkyPs/edit',
-    position: [0, 3, -62],
-  },
-  {
-    id: 'pcb',
-    title: '4-Bit Logic Counter PCB',
-    shortDesc: 'Custom PCB built from scratch using only logic gates.',
-    fullDesc: 'Designed and fabricated a custom PCB implementing a 4-bit counter using only logic gates. Built through schematic design, breadboarding, PCB layout, and soldering. Debugging done through signal tracing and systematic testing of each gate stage.',
-    category: 'research',
-    images: ['https://i.imgur.com/ppUXSli.jpeg'],
-    tags: ['Hardware', 'PCB', 'Logic Gates', 'Electronics'],
-    link: 'https://docs.google.com/document/d/1FaN6FeVWWgSNVlhgHmLLYerJ0ENETOrdJvpsdk37iNc/edit',
-    position: [-4, -4, -58],
-  },
-  {
-    id: 'smart-lighting',
-    title: 'Smart Lighting Logic System',
-    shortDesc: 'Sequential logic system for automated lighting using flip-flop circuits.',
-    fullDesc: 'A sequential logic system simulating automated lighting behavior based on environmental inputs like occupancy and light levels. Built using flip-flop circuits and tested in Multisim. Models a real-world smart building system with multiple input conditions and output states.',
-    category: 'research',
-    images: ['https://i.imgur.com/343nxLR.jpeg'],
-    tags: ['Logic Systems', 'Simulation', 'Hardware', 'Multisim'],
-    link: 'https://docs.google.com/document/d/1q1SM0IBxurEh7JEm2gZfWxiLiQP4Zxqx9990J7avit4/edit',
-    position: [8, 1, -64],
   },
 ]

@@ -7,8 +7,7 @@ const SECTIONS = [
   { label: 'XR',            pos: 0.22 },
   { label: 'Installations', pos: 0.40 },
   { label: 'UI / UX',       pos: 0.55 },
-  { label: 'Art',           pos: 0.65 },
-  { label: 'Research',      pos: 0.78 },
+  { label: 'Research',      pos: 0.70 },
   { label: 'Contact',       pos: 0.90 },
 ]
 
