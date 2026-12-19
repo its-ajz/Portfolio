@@ -101,7 +101,7 @@ export default function ProjectModal({
   const overlayStyle: React.CSSProperties = {
     position: 'fixed',
     inset: 0,
-    zIndex: 500,
+    zIndex: 1100, // above the intro screen so featured cards can open it
     background: 'rgba(2,8,24,0.85)',
     backdropFilter: 'blur(8px)',
     display: 'flex',

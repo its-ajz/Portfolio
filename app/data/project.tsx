@@ -6,6 +6,8 @@ export type ProjectData = {
   category: 'xr' | 'installation' | 'uiux' | 'art' | 'research'
   images: string[]
   videoLink?: string
+  // Short muted loop (mp4, ~5-10s) shown on the homepage card. Optional.
+  previewVideo?: string
   tags: string[]
   link?: string
   position: [number, number, number]
