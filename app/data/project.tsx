@@ -267,6 +267,7 @@ Our three filters for every decision were time, weight and appearance. 3D-printe
     shortDesc: 'A giant King of Hearts climbing out of an 8x12ft playing card. In production for Artscape 2027.',
     fullDesc: `My second Artscape installation, after Band Together. A giant King of Hearts climbs out of an 8ft x 12ft playing card standing in the field, leaning on a 9ft scepter, with cards spreading across his cloak like he's slowly taking over the world around him.
 
+- The whole piece sits on an 18ft x 18ft footprint: his cloak spills out of the card and snakes across the ground on both sides, covered in cards
 - The card is a wood board, and the king's torso emerges from its face (nothing passes through the board)
 - Inside the king is a welded steel ring frame with no center rod, with the rings connected at four points, and paper mache over the top
 - The scepter is part of the structure, not just a prop: it carries part of his weight
@@ -274,9 +275,9 @@ Our three filters for every decision were time, weight and appearance. 3D-printe
 
 I'm the project manager and I'm leading production for a team of seven across design, fabrication, structure and electrical. I'm also on the fabrication crew.
 
-This one is still being built, so this page will change as it goes.`,
+The images here are our concept art and the plan and elevation sketches we worked from. It's still being built, so this page will change as it goes.`,
     category: 'installation',
-    images: ['/images/king-of-cards-placeholder.jpg'],
+    images: ['/images/king-of-cards-1.jpg', '/images/king-of-cards-2.jpg'],
     tags: ['Production', 'Large-scale Sculpture', 'Welding', 'Paper Mache', 'LED'],
     position: [-24, 0, -28],
     year: 2027,
