@@ -7,10 +7,12 @@ import { ALL_PROJECTS, ZONE_COLORS, ProjectData } from '../data/project'
 // The first thing anyone sees. Order = priority, so put the strongest first.
 // `hook` is the one-line pitch on the card; the full write-up lives in the modal.
 const FEATURED: { id: string; hook: string }[] = [
+  { id: 'ripple',        hook: 'A 6ft wall of flowers that bloom when you wave. I PM\'d a team of seven from sketch to Demo Day.' },
   { id: 'terra-lumen',   hook: 'A 12ft volcano, 20+ builders, 100+ visitors. I co-PM\'d it and ran fabrication.' },
   { id: 'band-together', hook: 'A walk-through song for a 3,000-person festival. Half the wiring died 2 hours before (it still shipped).' },
+  { id: 'king-of-cards', hook: 'A giant King of Hearts climbing out of an 8x12ft card. I\'m leading production for Artscape 2027.' },
   { id: 'xr-mural',      hook: 'Throw paper planes at a real mural on Vision Pro. I built the hand tracking.' },
-  { id: 'shade-la',      hook: '1st place out of 80+. Feel LA\'s shade gap in VR, built in 12 hours.' },
+  { id: 'calios',        hook: 'A parrot that helps you practice a new language by talking with you. Built with Justin.' },
 ]
 
 export default function IntroScreen({
@@ -78,7 +80,7 @@ export default function IntroScreen({
     >
       <div style={{
         minHeight: '100%',
-        maxWidth: '1100px',
+        maxWidth: '1160px',
         margin: '0 auto',
         padding: isMobile ? '48px 20px 40px' : '64px 40px 48px',
         display: 'flex', flexDirection: 'column',
@@ -112,7 +114,7 @@ export default function IntroScreen({
         {/* Featured work */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: isMobile ? '1fr' : 'repeat(4, 1fr)',
+          gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)',
           gap: isMobile ? '12px' : '16px',
           marginTop: isMobile ? '28px' : '44px',
         }}>
@@ -140,7 +142,7 @@ export default function IntroScreen({
                 <div style={{
                   position: 'relative', flexShrink: 0,
                   width: isMobile ? '108px' : '100%',
-                  aspectRatio: isMobile ? '1 / 1' : '4 / 3',
+                  aspectRatio: isMobile ? '1 / 1' : '16 / 10',
                   borderRadius: isMobile ? '8px' : 0, overflow: 'hidden',
                   background: '#07122b',
                 }}>
@@ -155,6 +157,16 @@ export default function IntroScreen({
                       src={project.images[0]} alt=""
                       style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                     />
+                  )}
+                  {project.status === 'in-progress' && (
+                    <span style={{
+                      position: 'absolute', top: '8px', left: '8px',
+                      fontSize: '11px', color: '#020818', fontWeight: 500,
+                      background: '#FFD27A', borderRadius: '999px',
+                      padding: '3px 9px',
+                    }}>
+                      In progress
+                    </span>
                   )}
                   {project.videoLink && !project.previewVideo && (
                     <span style={{

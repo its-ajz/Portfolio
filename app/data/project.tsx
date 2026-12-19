@@ -8,6 +8,8 @@ export type ProjectData = {
   videoLink?: string
   // Short muted loop (mp4, ~5-10s) shown on the homepage card. Optional.
   previewVideo?: string
+  // Set for work that's still being built; shows an "In progress" tag.
+  status?: 'in-progress'
   tags: string[]
   link?: string
   position: [number, number, number]
@@ -238,6 +240,50 @@ I was Director of Internals and co-PM on Lumen — kept the club running while b
     role: 'Director of Internals, Co-PM, Fabrication Lead',
   },
 
+  {
+    id: 'ripple',
+    title: 'Ripple: Kinetic Flower Wall',
+    shortDesc: 'A 6ft wall of mechanical flowers that bloom when you wave at them. Terra Labs, Fall 2026.',
+    fullDesc: `Every room has a wall, and most of them are blank. Ripple is a 6ft x 6ft wall of mechanical flowers that open up in response to the people standing in front of it. Walk up, move your hand, and the wall blooms.
+
+- A camera tracks hand gestures, and the control sensitivity scales with how far away you are, so people at the back of a crowd can still play with it
+- Instead of a servo per flower, a gantry on steel and aluminum rails travels behind the wall and "bumps" each flower open
+- Petals are foam wrapped in iridescent vinyl, lit from outside so they shimmer as they open
+
+I was the project manager for a team of seven (three designers, three engineers and me). I ran the schedule from concept to MVP to Demo Day, kept design and engineering making the same wall, and made the calls when we had to cut scope.
+
+Our three filters for every decision were time, weight and appearance. 3D-printed petals looked precise but were too slow to print and too heavy for the gantry, so we switched to foam. The long rails started to flex, so we mounted everything on plywood with custom connectors and mounts. Most of the work on Ripple was choosing which problem to solve next.`,
+    category: 'installation',
+    images: ['/images/ripple-1.jpg', '/images/ripple-2.jpg'],
+    tags: ['Project Management', 'Kinetic Installation', 'Gesture Tracking', 'Gantry System', 'Fabrication'],
+    link: 'https://www.uscterralabs.com/',
+    position: [-6, 4, -28],
+    year: 2026,
+    role: 'Project Manager',
+  },
+  {
+    id: 'king-of-cards',
+    title: 'King of Cards: Artscape 2027 Installation',
+    shortDesc: 'A giant King of Hearts climbing out of an 8x12ft playing card. In production for Artscape 2027.',
+    fullDesc: `My second Artscape installation, after Band Together. A giant King of Hearts climbs out of an 8ft x 12ft playing card standing in the field, leaning on a 9ft scepter, with cards spreading across his cloak like he's slowly taking over the world around him.
+
+- The card is a wood board, and the king's torso emerges from its face (nothing passes through the board)
+- Inside the king is a welded steel ring frame with no center rod, with the rings connected at four points, and paper mache over the top
+- The scepter is part of the structure, not just a prop: it carries part of his weight
+- LED filament and external spotlights light him at night, and a magician on the team is working on the card illusion
+
+I'm the project manager and I'm leading production for a team of seven across design, fabrication, structure and electrical. I'm also on the fabrication crew.
+
+This one is still being built, so this page will change as it goes.`,
+    category: 'installation',
+    images: ['/images/king-of-cards-placeholder.jpg'],
+    tags: ['Production', 'Large-scale Sculpture', 'Welding', 'Paper Mache', 'LED'],
+    position: [-24, 0, -28],
+    year: 2027,
+    role: 'Project Manager, Production Lead',
+    status: 'in-progress',
+  },
+
   // ── UI/UX ──────────────────────────────────────────────────────
   {
     id: 'gptfy-redesign',
@@ -372,6 +418,28 @@ The redesign improved onboarding completion rates and user satisfaction scores. 
   },
 
   // ── RESEARCH & OTHER ──────────────────────────────────────────
+  {
+    id: 'calios',
+    title: 'Calios: AI Bird Companion',
+    shortDesc: 'A parrot that lives on your desk and helps you practice a new language by actually talking with you.',
+    fullDesc: `Most AI assistants are a voice coming out of a speaker. We wanted to see what happens when the AI has a body you can get attached to. Calios is a small parrot that sits at home and works as a language tutor: you talk with it, it corrects you, and it keeps the conversation going.
+
+- Voice runs on OpenAI's GPT voice, with the goal of conversation that feels quick and natural
+- It only records when you say it can. No always-on listening, because privacy is the first thing that kills AI hardware
+- It works for any language, not just English
+- The bird runs off a regular USB charger
+
+Before building, we studied why Humane and Rabbit failed: they overpromised and the hardware magnified every unfinished feature. So our rule was to do one thing well (being someone dependable to talk to) and grow from there.
+
+I've worked on the direction, brand and business side: the name, the logo (a beak laid over the head), the competitive analysis, user interviews and the grant pitch. Built with Justin.`,
+    category: 'research',
+    images: ['/images/calios-1.jpg'],
+    tags: ['Product Design', 'Voice AI', 'Hardware', 'Branding', 'User Research'],
+    link: 'https://calios.co',
+    position: [-6, 1, -60],
+    year: 2026,
+    role: 'Co-creator, Product & Brand',
+  },
   {
     id: 'accessibility',
     title: 'Digital Accessibility Research',
