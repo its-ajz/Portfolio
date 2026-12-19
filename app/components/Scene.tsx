@@ -45,7 +45,7 @@ export default function Scene({ onReady }: { onReady?: () => void }) {
       <color attach="background" args={['#020818']} />
       <fog attach="fog" args={['#020818', 20, 90]} />
       <ambientLight intensity={0.2} />
-      <Environment preset="night" />
+      <Environment files="/hdr/dikhololo_night_1k.hdr" />
 
       <OceanParticles />
 

@@ -8,11 +8,8 @@ import { ALL_PROJECTS, ZONE_COLORS, ProjectData } from '../data/project'
 // `hook` is the one-line pitch on the card; the full write-up lives in the modal.
 const FEATURED: { id: string; hook: string }[] = [
   { id: 'ripple',        hook: 'A 6ft wall of flowers that bloom when you wave. I PM\'d a team of seven from sketch to Demo Day.' },
-  { id: 'terra-lumen',   hook: 'A 12ft volcano, 20+ builders, 100+ visitors. I co-PM\'d it and ran fabrication.' },
   { id: 'band-together', hook: 'A walk-through song for a 3,000-person festival. Half the wiring died 2 hours before (it still shipped).' },
-  { id: 'king-of-cards', hook: 'A giant King of Hearts climbing out of an 8x12ft card. I\'m leading production for Artscape 2027.' },
   { id: 'xr-mural',      hook: 'Throw paper planes at a real mural on Vision Pro. I built the hand tracking.' },
-  { id: 'calios',        hook: 'A parrot that helps you practice a new language by talking with you. Built with Justin.' },
 ]
 
 export default function IntroScreen({
@@ -80,7 +77,7 @@ export default function IntroScreen({
     >
       <div style={{
         minHeight: '100%',
-        maxWidth: '1160px',
+        maxWidth: '1120px',
         margin: '0 auto',
         padding: isMobile ? '48px 20px 40px' : '64px 40px 48px',
         display: 'flex', flexDirection: 'column',
@@ -211,7 +208,7 @@ export default function IntroScreen({
               fontFamily: 'inherit', fontSize: '14px', fontWeight: 500, cursor: 'pointer',
             }}
           >
-            Dive into everything (3D) ↓
+            See all my work (3D) ↓
           </button>
           <a
             href="/Anjali-Zalani-Resume.pdf" target="_blank" rel="noopener noreferrer"
