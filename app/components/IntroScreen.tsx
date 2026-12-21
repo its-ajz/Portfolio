@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useIsMobile } from '../hooks/useIsMobile'
 import { ALL_PROJECTS, ZONE_COLORS, ProjectData } from '../data/project'
 
@@ -31,6 +31,20 @@ export default function IntroScreen({
     })
     .filter((x): x is { project: ProjectData; hook: string } => x !== null)
 
+  // Drifting "marine snow" specks. Fixed seed so server and client match.
+  const specks = useMemo(() => {
+    let s = 7
+    const rand = () => (s = (s * 9301 + 49297) % 233280) / 233280
+    return Array.from({ length: 36 }, () => ({
+      left: rand() * 100,
+      size: 1 + rand() * 2.5,
+      dur: 14 + rand() * 18,
+      delay: -rand() * 30,
+      drift: (rand() - 0.5) * 60,
+      alpha: 0.25 + rand() * 0.5,
+    }))
+  }, [])
+
   useEffect(() => {
     const t = setTimeout(() => setPhase('visible'), 50)
     return () => clearTimeout(t)
@@ -59,52 +73,95 @@ export default function IntroScreen({
 
   const fade = (delay: number) => ({
     opacity: phase === 'visible' ? 1 : 0,
-    transform: phase === 'visible' ? 'translateY(0)' : 'translateY(12px)',
-    transition: `opacity 0.9s ease ${delay}s, transform 0.9s ease ${delay}s`,
+    transform: phase === 'visible' ? 'translateY(0)' : 'translateY(14px)',
+    transition: `opacity 1s ease ${delay}s, transform 1s ease ${delay}s`,
   })
 
   return (
     <div
       style={{
         position: 'fixed', inset: 0,
-        background: 'radial-gradient(ellipse at 50% 0%, #06173a 0%, #020818 60%)',
+        background: '#020818',
         zIndex: 1000,
         overflowY: 'auto',
+        overflowX: 'hidden',
         opacity: phase === 'leaving' ? 0 : 1,
         transition: 'opacity 0.6s ease',
         fontFamily: 'var(--font-dm-sans)',
       }}
     >
+      {/* Ambient light: slow bioluminescent glows + drifting specks */}
+      <div aria-hidden style={{ position: 'fixed', inset: 0, pointerEvents: 'none', overflow: 'hidden' }}>
+        <div className="glow glow-a" />
+        <div className="glow glow-b" />
+        <div className="glow glow-c" />
+        {specks.map((p, i) => (
+          <span
+            key={i}
+            className="speck"
+            style={{
+              left: `${p.left}%`,
+              width: p.size, height: p.size,
+              opacity: p.alpha,
+              animationDuration: `${p.dur}s`,
+              animationDelay: `${p.delay}s`,
+              ['--drift' as string]: `${p.drift}px`,
+            }}
+          />
+        ))}
+        <div style={{
+          position: 'absolute', inset: 0,
+          background: 'linear-gradient(180deg, rgba(2,8,24,0) 55%, rgba(2,8,24,0.85) 100%)',
+        }} />
+      </div>
+
+      {/* Top bar */}
       <div style={{
-        minHeight: '100%',
-        maxWidth: '1120px',
-        margin: '0 auto',
-        padding: isMobile ? '48px 20px 40px' : '64px 40px 48px',
-        display: 'flex', flexDirection: 'column',
-        justifyContent: 'center',
+        position: 'relative',
+        maxWidth: '1180px', margin: '0 auto',
+        padding: isMobile ? '20px 20px 0' : '26px 40px 0',
+        display: 'flex', alignItems: 'baseline', justifyContent: 'space-between',
+        ...fade(0),
       }}>
-        {/* Name + 1-2 sentence intro */}
-        <div style={{ textAlign: isMobile ? 'left' : 'center', ...fade(0.05) }}>
+        <div style={{ color: 'white', fontSize: '15px', fontWeight: 500 }}>
+          Anjali Zalani
+          <span style={{ color: 'rgba(255,255,255,0.35)', fontWeight: 400, marginLeft: '8px', fontSize: '13px' }}>
+            an-jelly
+          </span>
+        </div>
+        <a
+          href="/Anjali-Zalani-Resume.pdf" target="_blank" rel="noopener noreferrer"
+          className="text-link"
+          style={{ color: 'rgba(255,255,255,0.7)', fontSize: '14px', textDecoration: 'none' }}
+        >
+          Resume ↗
+        </a>
+      </div>
+
+      <div style={{
+        position: 'relative',
+        maxWidth: '1180px',
+        margin: '0 auto',
+        padding: isMobile ? '40px 20px 40px' : '7vh 40px 48px',
+      }}>
+        {/* Statement */}
+        <div style={{ maxWidth: '900px', ...fade(0.1) }}>
           <h1 style={{
-            fontSize: isMobile ? '34px' : 'clamp(40px, 4.6vw, 60px)',
-            fontWeight: 300, color: 'white', lineHeight: 1.1,
-            letterSpacing: '-0.01em', margin: 0,
+            fontSize: isMobile ? '34px' : 'clamp(40px, 4.4vw, 62px)',
+            fontWeight: 300, color: 'white', lineHeight: 1.08,
+            letterSpacing: '-0.025em', margin: 0,
           }}>
-            Anjali Zalani
-            <span style={{
-              fontSize: isMobile ? '12px' : '14px', color: 'rgba(255,255,255,0.35)',
-              marginLeft: '10px', letterSpacing: '0.02em', verticalAlign: 'middle',
-            }}>
-              an-jelly
-            </span>
+            I build and produce{' '}
+            <span className="shimmer">digital and physical</span>{' '}
+            immersive experiences.
           </h1>
           <p style={{
-            fontSize: isMobile ? '15px' : '18px',
-            color: 'rgba(255,255,255,0.7)', lineHeight: 1.55,
-            maxWidth: '620px', margin: isMobile ? '14px 0 0' : '16px auto 0',
+            fontSize: isMobile ? '16px' : '19px',
+            color: 'rgba(255,255,255,0.55)', lineHeight: 1.5,
+            margin: isMobile ? '14px 0 0' : '18px 0 0',
             fontWeight: 300,
           }}>
-            I produce and build experiences you can step inside. Here&apos;s the work I&apos;m proudest of.
+            Here&apos;s some of my recent work.
           </p>
         </div>
 
@@ -112,8 +169,8 @@ export default function IntroScreen({
         <div style={{
           display: 'grid',
           gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)',
-          gap: isMobile ? '12px' : '16px',
-          marginTop: isMobile ? '28px' : '44px',
+          gap: isMobile ? '16px' : '22px',
+          marginTop: isMobile ? '28px' : '5vh',
         }}>
           {featured.map(({ project, hook }, i) => {
             const pc = ZONE_COLORS[project.category]
@@ -124,66 +181,57 @@ export default function IntroScreen({
                 aria-label={`Open ${project.title}`}
                 className="featured-card"
                 style={{
-                  display: 'flex', flexDirection: isMobile ? 'row' : 'column',
-                  gap: isMobile ? '12px' : 0,
-                  textAlign: 'left', padding: isMobile ? '10px' : 0,
-                  background: 'rgba(255,255,255,0.03)',
-                  border: `1px solid ${pc}2e`,
-                  borderRadius: '12px', overflow: 'hidden',
+                  display: 'flex', flexDirection: 'column',
+                  textAlign: 'left', padding: 0,
+                  background: 'rgba(255,255,255,0.025)',
+                  border: '1px solid rgba(255,255,255,0.08)',
+                  borderRadius: '16px', overflow: 'hidden',
                   cursor: 'pointer', color: 'inherit',
                   ['--pc' as string]: pc,
                   opacity: phase === 'visible' ? 1 : 0,
-                  transitionDelay: phase === 'visible' ? `${0.2 + i * 0.08}s` : '0s',
+                  transitionDelay: phase === 'visible' ? `${0.25 + i * 0.1}s` : '0s',
                 }}
               >
                 <div style={{
-                  position: 'relative', flexShrink: 0,
-                  width: isMobile ? '108px' : '100%',
-                  aspectRatio: isMobile ? '1 / 1' : '16 / 10',
-                  borderRadius: isMobile ? '8px' : 0, overflow: 'hidden',
-                  background: '#07122b',
+                  position: 'relative', width: '100%',
+                  aspectRatio: isMobile ? '16 / 10' : '4 / 3',
+                  overflow: 'hidden', background: '#07122b',
                 }}>
                   {project.previewVideo ? (
                     <video
+                      className="card-media"
                       src={project.previewVideo} poster={project.images[0]}
                       autoPlay muted loop playsInline
-                      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                     />
                   ) : (
-                    <img
-                      src={project.images[0]} alt=""
-                      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                    />
+                    <img className="card-media" src={project.images[0]} alt="" />
                   )}
+                  <div style={{
+                    position: 'absolute', inset: 0,
+                    background: 'linear-gradient(180deg, rgba(2,8,24,0) 60%, rgba(2,8,24,0.55) 100%)',
+                  }} />
                   {project.status === 'in-progress' && (
-                    <span style={{
-                      position: 'absolute', top: '8px', left: '8px',
-                      fontSize: '11px', color: '#020818', fontWeight: 500,
-                      background: '#FFD27A', borderRadius: '999px',
-                      padding: '3px 9px',
-                    }}>
+                    <span className="pill" style={{ top: '12px', left: '12px', background: '#FFD27A', color: '#020818' }}>
                       In progress
                     </span>
                   )}
                   {project.videoLink && !project.previewVideo && (
-                    <span style={{
-                      position: 'absolute', bottom: '8px', left: '8px',
-                      fontSize: '11px', color: 'white',
-                      background: 'rgba(2,8,24,0.7)', borderRadius: '999px',
-                      padding: '3px 9px',
-                    }}>
+                    <span className="pill" style={{ bottom: '12px', left: '12px' }}>
                       ▶ Video
                     </span>
                   )}
                 </div>
-                <div style={{ padding: isMobile ? '2px 0' : '14px 14px 16px' }}>
-                  <div style={{ fontSize: isMobile ? '15px' : '15px', fontWeight: 500, color: 'white', lineHeight: 1.3 }}>
-                    {project.title.split(':')[0]}
+                <div style={{ padding: isMobile ? '14px 16px 18px' : '18px 20px 22px' }}>
+                  <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '12px' }}>
+                    <div style={{ fontSize: '18px', fontWeight: 500, color: 'white', lineHeight: 1.25 }}>
+                      {project.title.split(':')[0]}
+                    </div>
+                    <span className="card-arrow" style={{ color: pc, fontSize: '18px' }}>→</span>
                   </div>
-                  <div style={{ fontSize: '12px', color: pc, marginTop: '3px' }}>
+                  <div style={{ fontSize: '13px', color: pc, marginTop: '4px' }}>
                     {project.role}
                   </div>
-                  <div style={{ fontSize: '13px', color: 'rgba(255,255,255,0.55)', lineHeight: 1.5, marginTop: '8px' }}>
+                  <div style={{ fontSize: '14px', color: 'rgba(255,255,255,0.6)', lineHeight: 1.55, marginTop: '10px' }}>
                     {hook}
                   </div>
                 </div>
@@ -192,42 +240,70 @@ export default function IntroScreen({
           })}
         </div>
 
-        {/* Next steps */}
+        {/* Dive in */}
         <div style={{
-          display: 'flex', flexWrap: 'wrap', gap: '12px',
-          justifyContent: isMobile ? 'flex-start' : 'center',
-          marginTop: isMobile ? '28px' : '40px',
-          ...fade(0.6),
+          display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '18px',
+          marginTop: isMobile ? '28px' : '5vh',
+          ...fade(0.7),
         }}>
           <button
             id="intro-enter"
             onClick={enter}
+            className="dive"
             style={{
-              padding: '12px 20px', borderRadius: '999px',
+              padding: '14px 24px', borderRadius: '999px',
               background: '#00E5FF', color: '#020818', border: 'none',
-              fontFamily: 'inherit', fontSize: '14px', fontWeight: 500, cursor: 'pointer',
+              fontFamily: 'inherit', fontSize: '15px', fontWeight: 500, cursor: 'pointer',
             }}
           >
-            See all my work (3D) ↓
+            See all my work in 3D ↓
           </button>
-          <a
-            href="/Anjali-Zalani-Resume.pdf" target="_blank" rel="noopener noreferrer"
-            style={{
-              padding: '12px 20px', borderRadius: '999px',
-              border: '1px solid rgba(255,255,255,0.2)', color: 'white',
-              fontSize: '14px', textDecoration: 'none',
-            }}
-          >
-            Resume
-          </a>
+          <span style={{ color: 'rgba(255,255,255,0.4)', fontSize: '14px' }}>
+            Follow the jellyfish through everything else I&apos;ve made.
+          </span>
         </div>
       </div>
 
       <style>{`
-        .featured-card { font-family: inherit; transition: opacity .9s ease, border-color .2s, transform .2s, background .2s; }
-        .featured-card:hover, .featured-card:focus-visible {
-          border-color: var(--pc); transform: translateY(-3px);
-          background: rgba(255,255,255,0.06); outline: none;
+        .glow { position: absolute; border-radius: 50%; filter: blur(80px); will-change: transform; }
+        .glow-a { width: 46vw; height: 46vw; left: -10vw; top: -14vw;
+          background: radial-gradient(circle, rgba(0,229,255,0.22), rgba(0,229,255,0) 70%);
+          animation: float-a 26s ease-in-out infinite alternate; }
+        .glow-b { width: 40vw; height: 40vw; right: -12vw; top: 10vh;
+          background: radial-gradient(circle, rgba(140,80,255,0.20), rgba(140,80,255,0) 70%);
+          animation: float-b 32s ease-in-out infinite alternate; }
+        .glow-c { width: 34vw; height: 34vw; left: 30vw; bottom: -18vw;
+          background: radial-gradient(circle, rgba(0,180,255,0.14), rgba(0,180,255,0) 70%);
+          animation: float-a 38s ease-in-out infinite alternate-reverse; }
+        @keyframes float-a { from { transform: translate(0,0) scale(1); } to { transform: translate(6vw,4vh) scale(1.15); } }
+        @keyframes float-b { from { transform: translate(0,0) scale(1.1); } to { transform: translate(-5vw,6vh) scale(0.95); } }
+
+        .speck { position: absolute; bottom: -10px; border-radius: 50%;
+          background: #9FF6FF; box-shadow: 0 0 6px rgba(0,229,255,0.8);
+          animation-name: rise; animation-timing-function: linear; animation-iteration-count: infinite; }
+        @keyframes rise { from { transform: translate(0, 0); } to { transform: translate(var(--drift), -110vh); } }
+
+        .shimmer { background: linear-gradient(90deg, #00E5FF, #8C7BFF, #00E5FF);
+          background-size: 200% 100%; -webkit-background-clip: text; background-clip: text;
+          color: transparent; animation: shimmer 8s linear infinite; }
+        @keyframes shimmer { to { background-position: -200% 0; } }
+
+        .featured-card { font-family: inherit;
+          transition: opacity 1s ease, border-color .25s, transform .25s, box-shadow .25s, background .25s; }
+        .featured-card:hover, .featured-card:focus-visible { outline: none;
+          border-color: var(--pc); transform: translateY(-4px); background: rgba(255,255,255,0.05);
+          box-shadow: 0 18px 50px -18px var(--pc); }
+        .card-media { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+        .featured-card:hover .card-media { transform: scale(1.05); }
+        .card-arrow { transition: transform .25s; }
+        .featured-card:hover .card-arrow { transform: translateX(4px); }
+        .pill { position: absolute; font-size: 12px; color: white; background: rgba(2,8,24,0.7);
+          border-radius: 999px; padding: 4px 10px; font-weight: 500; }
+        .dive { transition: box-shadow .25s, transform .25s; }
+        .dive:hover { transform: translateY(-1px); box-shadow: 0 0 32px 2px rgba(0,229,255,0.45); }
+        .text-link:hover { color: white !important; }
+        @media (prefers-reduced-motion: reduce) {
+          .glow, .speck, .shimmer { animation: none !important; }
         }
       `}</style>
     </div>
