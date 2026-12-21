@@ -208,7 +208,7 @@ export default function IntroScreen({
           </span>
           <span style={{ textAlign: 'left' }}>
             <span className="dive-text" style={{ display: 'block', fontSize: '14px', color: 'rgba(255,255,255,0.6)' }}>
-              Follow the jellyfish
+              Dive in for everything else
             </span>
           </span>
         </button>
