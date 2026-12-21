@@ -74,8 +74,10 @@ export default function IntroScreen({
 
   return (
     <div
+      onClick={enter}
       style={{
         position: 'fixed', inset: 0,
+        cursor: 'pointer',
         background: '#020818',
         zIndex: 1000,
         overflowY: 'auto',
@@ -136,7 +138,7 @@ export default function IntroScreen({
             return (
               <button
                 key={project.id}
-                onClick={() => open(project)}
+                onClick={(e) => { e.stopPropagation(); open(project) }}
                 aria-label={`Open ${project.title}`}
                 className="featured-card"
                 style={{
@@ -187,7 +189,7 @@ export default function IntroScreen({
         {/* dive in: the site's own scroll hint */}
         <button
           id="intro-enter"
-          onClick={enter}
+          onClick={(e) => { e.stopPropagation(); enter() }}
           className="dive"
           style={{
             display: 'flex', alignItems: 'center', gap: '16px',
@@ -208,7 +210,7 @@ export default function IntroScreen({
           </span>
           <span style={{ textAlign: 'left' }}>
             <span className="dive-text" style={{ display: 'block', fontSize: '14px', color: 'rgba(255,255,255,0.6)' }}>
-              Dive in for everything else
+              {isMobile ? 'Tap anywhere to dive in' : 'Click anywhere to dive in'}
             </span>
           </span>
         </button>
