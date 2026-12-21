@@ -224,13 +224,15 @@ I was Director of Internals and co-PM on Lumen — kept the club running while b
 
 - A camera tracks hand gestures, and the control sensitivity scales with how far away you are, so people at the back of a crowd can still play with it
 - Instead of a servo per flower, a gantry on steel and aluminum rails travels behind the wall and "bumps" each flower open
-- Petals are foam wrapped in iridescent vinyl, lit from outside so they shimmer as they open
+- Petals are foam wrapped in iridescent vinyl, lit from outside so they shimmer as they open, and the wall is framed in sculpted paper rock so it reads as a garden, not a board
+
+We showed it at Terra Labs Demo Day in December (the video is the gantry running behind the wall).
 
 I was the project manager for a team of seven (three designers, three engineers and me). I ran the schedule from concept to MVP to Demo Day, kept design and engineering making the same wall, and made the calls when we had to cut scope.
 
 Our three filters for every decision were time, weight and appearance. 3D-printed petals looked precise but were too slow to print and too heavy for the gantry, so we switched to foam. The long rails started to flex, so we mounted everything on plywood with custom connectors and mounts. Most of the work on Ripple was choosing which problem to solve next.`,
     category: 'installation',
-    images: ['/images/ripple-1.jpg', '/images/ripple-2.jpg'],
+    images: ['/images/ripple-1.jpg', '/images/ripple-2.jpg', '/videos/ripple-gantry.mp4', '/images/ripple-4.jpg'],
     tags: ['Project Management', 'Kinetic Installation', 'Gesture Tracking', 'Gantry System', 'Fabrication'],
     link: 'https://www.uscterralabs.com/',
     position: [-6, 4, -28],

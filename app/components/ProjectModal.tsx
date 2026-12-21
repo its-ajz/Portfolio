@@ -217,11 +217,20 @@ export default function ProjectModal({
           />
         ) : (
           <div style={{ position: 'relative' }}>
-            <img
-              src={project.images[imgIndex]}
-              alt={project.title}
-              style={{ width: '100%', height: '320px', objectFit: 'cover', display: 'block' }}
-            />
+            {/\.(mp4|webm)$/i.test(project.images[imgIndex]) ? (
+              <video
+                key={project.images[imgIndex]}
+                src={project.images[imgIndex]}
+                autoPlay muted loop playsInline controls
+                style={{ width: '100%', height: '320px', objectFit: 'contain', display: 'block', background: '#000' }}
+              />
+            ) : (
+              <img
+                src={project.images[imgIndex]}
+                alt={project.title}
+                style={{ width: '100%', height: '320px', objectFit: 'cover', display: 'block' }}
+              />
+            )}
             {project.images.length > 1 && (
               <>
                 <button
