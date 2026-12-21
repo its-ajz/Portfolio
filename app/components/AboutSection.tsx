@@ -52,7 +52,7 @@ if (isMobile) {
         </div>
       </div>
       <p style={{ fontSize: '12px', color: 'rgba(255,255,255,0.55)', lineHeight: 1.6, fontFamily: 'var(--font-dm-sans)' }}>
-        I produce and build experiences you can step inside, from Apple Vision Pro apps to festival installations. VP of Operations at Terra Labs. Sophomore at USC's Iovine and Young Academy (art, tech and business, plus an AI minor). Looking for Summer 2027 internships in technical production, product and XR.
+        I produce and build experiences digitally and physically, from Apple Vision Pro apps to festival installations. VP of Operations at Terra Labs. Sophomore at USC's Iovine and Young Academy (art, tech and business, plus an AI minor). Looking for Summer 2027 internships in technical production, product and XR.
       </p>
     </div>
   )
@@ -136,7 +136,7 @@ if (isMobile) {
         marginBottom: '16px',
         fontFamily: 'var(--font-dm-sans)',
       }}>
-        I produce and build experiences you can step inside. Apple Vision Pro apps, a sensor-driven festival installation, a kinetic flower wall at Terra Labs where I was the PM. I’m the person who gets hardware, software and design to the same deadline (and I still like getting my hands on the build).
+        I produce and build experiences digitally and physically. Apple Vision Pro apps, a sensor-driven festival installation, a gantry-driven flower wall. Most days I’m running the timeline. The rest I’m wiring sensors or fixing hand tracking the night before demo day.
       </p>
 
       <p style={{
