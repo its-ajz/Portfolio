@@ -136,7 +136,7 @@ if (isMobile) {
         marginBottom: '16px',
         fontFamily: 'var(--font-dm-sans)',
       }}>
-        I produce and build experiences digitally and physically. Apple Vision Pro apps, a sensor-driven festival installation, a gantry-driven flower wall. Most days I’m running the timeline. The rest I’m wiring sensors or fixing hand tracking the night before demo day.
+        I produce and build experiences digitally and physically. Apple Vision Pro apps, a sensor-driven festival installation, a gantry-driven flower wall.
       </p>
 
       <p style={{
