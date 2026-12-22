@@ -55,7 +55,7 @@ export default function ProjectModal({
   onNavigate: (project: ProjectData) => void
 }) {
   const color = ZONE_COLORS[project.category]
-  const embedUrl = getEmbedUrl(project.videoLink || project.link)
+  const embedUrl = getEmbedUrl(project.videoLink)
   const [imgIndex, setImgIndex] = useState(0)
   const isMobile = useIsMobile()
 

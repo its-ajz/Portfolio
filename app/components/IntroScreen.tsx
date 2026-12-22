@@ -65,12 +65,11 @@ export default function IntroScreen({
     transition: `opacity 1s ease ${delay}s, transform 1s ease ${delay}s`,
   })
 
-  const rule = (delay: number, margin: string) => (
-    <div style={{
-      width: '40px', height: '1px', background: 'rgba(0,229,255,0.4)',
-      margin, opacity: phase === 'visible' ? 1 : 0, transition: `opacity 1s ease ${delay}s`,
-    }} />
-  )
+  // Statement + the line under it share one size, always smaller than the name
+  const introTextStyle: React.CSSProperties = {
+    fontSize: isMobile ? '15px' : '18px',
+    fontWeight: 300, lineHeight: 1.5, margin: 0,
+  }
 
   return (
     <div
@@ -95,33 +94,22 @@ export default function IntroScreen({
         display: 'flex', flexDirection: 'column', justifyContent: 'center',
         padding: isMobile ? '40px 20px 40px' : '40px 40px',
       }}>
-        {/* name block, same as the old splash screen */}
-        <div style={{ ...fade(0) }}>
-          {rule(0.1, '0 0 22px')}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-            <div>
-              <div style={{ fontSize: '17px', fontWeight: 300, color: 'white', lineHeight: 1.2 }}>
-                Anjali Zalani
-                <span style={{ fontSize: '12px', color: 'rgba(255,255,255,0.3)', marginLeft: '8px' }}>an-jelly(fish)</span>
-              </div>
-            </div>
-          </div>
-        </div>
+        {/* name */}
+        <h1 style={{
+          fontSize: isMobile ? '36px' : 'clamp(40px, 3.8vw, 56px)',
+          fontWeight: 300, color: 'white', lineHeight: 1.1,
+          letterSpacing: '-0.02em', margin: 0,
+          ...fade(0),
+        }}>
+          Anjali Zalani
+        </h1>
 
         {/* statement */}
-        <div style={{ maxWidth: '640px', marginTop: isMobile ? '22px' : '3.5vh', ...fade(0.15) }}>
-          <h1 style={{
-            fontSize: isMobile ? '24px' : 'clamp(26px, 2.4vw, 34px)',
-            fontWeight: 300, color: 'white', lineHeight: 1.15,
-            letterSpacing: '-0.01em', margin: 0,
-          }}>
+        <div style={{ maxWidth: '640px', marginTop: isMobile ? '12px' : '16px', ...fade(0.15) }}>
+          <p style={{ ...introTextStyle, color: 'white' }}>
             I build and produce digital and physical immersive experiences.
-          </h1>
-          <p style={{
-            fontSize: isMobile ? '14px' : '15px',
-            color: 'rgba(255,255,255,0.45)', lineHeight: 1.5,
-            margin: '10px 0 0', fontWeight: 300,
-          }}>
+          </p>
+          <p style={{ ...introTextStyle, color: 'rgba(255,255,255,0.45)' }}>
             Here&apos;s some of my recent work.
           </p>
         </div>

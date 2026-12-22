@@ -12,7 +12,15 @@ import ScrollManager from './ScrollManager'
 import ProjectNodes from './ProjectNodes'
 import { Environment } from '@react-three/drei'
 
-export default function Scene({ onReady }: { onReady?: () => void }) {
+export default function Scene({
+  started,
+  onReady,
+  onJellyIn,
+}: {
+  started: boolean
+  onReady?: () => void
+  onJellyIn?: () => void
+}) {
   const jellyfishPos = useRef(new THREE.Vector3(0, 0, 0))
   const isMobile     = useIsMobile()
   // The render loop otherwise runs at "always" forever, full quality, even
@@ -49,7 +57,7 @@ export default function Scene({ onReady }: { onReady?: () => void }) {
 
       <OceanParticles />
 
-      <ScrollManager jellyfishPos={jellyfishPos} />
+      <ScrollManager jellyfishPos={jellyfishPos} started={started} onJellyIn={onJellyIn} />
       <ProjectNodes jellyfishPos={jellyfishPos} />
 
       {!isMobile && (

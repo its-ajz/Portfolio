@@ -12,7 +12,6 @@ import ProjectModal from './components/ProjectModal'
 import CustomCursor from './components/CustomCursor'
 import WorkSidebar from './components/WorkSidebar'
 import ZoneIndicator from './components/ZoneIndicator'
-import OnboardingHint from './components/OnboardingHint'
 import SectionNav from './components/SectionNav'
 import { ProjectData } from './data/project'
 import { scrollState } from './utils/ScrollState'
@@ -29,7 +28,7 @@ export default function Home() {
   const [sceneReady,    setSceneReady]    = useState(false)
   const [activeProject, setActiveProject] = useState<ProjectData | null>(null)
   const [scrollT,       setScrollT]       = useState(0)
-  const [showOnboarding, setShowOnboarding] = useState(false)
+  const [jellyIn,       setJellyIn]       = useState(false)
 
   useEffect(() => {
     window.history.scrollRestoration = 'manual'
@@ -64,7 +63,11 @@ export default function Home() {
           the intro's own fade-in for main-thread time on first paint. */}
       {clicked && (
         <div style={{ position: 'fixed', inset: 0, zIndex: 0 }}>
-          <Scene onReady={() => setSceneReady(true)} />
+          <Scene
+            started={started}
+            onReady={() => setSceneReady(true)}
+            onJellyIn={() => setJellyIn(true)}
+          />
         </div>
       )}
 
@@ -73,10 +76,7 @@ export default function Home() {
       {!started && (
         <IntroScreen
           onClickStart={() => setClicked(true)}
-          onEnter={() => {
-            setStarted(true)
-            setShowOnboarding(true)
-          }}
+          onEnter={() => setStarted(true)}
         />
       )}
 
@@ -85,17 +85,14 @@ export default function Home() {
       {started && (
         <>
           <NavBar scrollT={scrollT} />
-          <ScrollHint />
+          {/* Only once the jellyfish has popped in, so it gets its moment first */}
+          {jellyIn && <ScrollHint />}
           <SectionNav scrollT={scrollT} />
           <ZoneIndicator scrollT={scrollT} />
           <AboutSection scrollT={scrollT} />
           <WorkSidebar scrollT={scrollT} />
           <ContactSection scrollT={scrollT} />
         </>
-      )}
-
-      {showOnboarding && (
-        <OnboardingHint onDismiss={() => setShowOnboarding(false)} />
       )}
 
       {activeProject && (

@@ -16,15 +16,37 @@ const PATH = new THREE.CatmullRomCurve3([
   new THREE.Vector3(0,  0, -72),
 ], false, 'catmullrom', 0.5)
 
+const POP_SECONDS = 0.7
+
+// Where the jellyfish pops in: right of the About card, far enough back to see
+// the whole thing. (The path itself starts ~2 units from the lens, which fills
+// the screen.) Blends onto the path over the first HOME_BLEND of the scroll.
+const HOME_WIDE   = new THREE.Vector3(3.1, 2.9, 6)
+const HOME_NARROW = new THREE.Vector3(-0.8, 4.0, 4)
+const HOME_BLEND  = 0.14
+
+// Overshoots past 1 and settles back, which is what makes it read as a "pop"
+function easeOutBack(p: number) {
+  const c = 1.70158
+  return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2)
+}
+
 export default function ScrollManager({
   jellyfishPos,
+  started,
+  onJellyIn,
 }: {
   jellyfishPos: MutableRefObject<THREE.Vector3>
+  // True once the intro screen has finished fading out
+  started: boolean
+  // Fires once, when the pop-in finishes
+  onJellyIn?: () => void
 }) {
+  const popRef      = useRef(0)
   const scrollRef   = useRef(0)
   const smoothRef   = useRef(0)
   const jellyRef    = useRef<THREE.Group>(null)
-  const { camera }  = useThree()
+  const { camera, size }  = useThree()
 
   // Reused scratch vectors — nothing below allocates per frame. Every
   // PATH.getPoint() call passes a target instead of letting it allocate
@@ -48,7 +70,7 @@ export default function ScrollManager({
     return () => window.removeEventListener('scroll', handler)
   }, [])
 
-  useFrame(() => {
+  useFrame((_, delta) => {
     smoothRef.current += (scrollRef.current - smoothRef.current) * 0.06
 
     const t  = Math.max(0, Math.min(0.999, smoothRef.current))
@@ -63,10 +85,25 @@ export default function ScrollManager({
 
     // Jellyfish
     PATH.getPoint(tJ, jellyPos.current)
+    if (t < HOME_BLEND) {
+      const home = size.width > size.height ? HOME_WIDE : HOME_NARROW
+      jellyPos.current.lerp(home, 1 - THREE.MathUtils.smoothstep(t, 0, HOME_BLEND))
+    }
     jellyfishPos.current.copy(jellyPos.current)
 
     if (jellyRef.current) {
-      jellyRef.current.position.lerp(jellyPos.current, 0.1)
+      if (popRef.current < 1) {
+        // Sit exactly on the path until the pop is done (no drifting in)
+        jellyRef.current.position.copy(jellyPos.current)
+        if (started) {
+          // Clamped so a slow first frame can't skip the animation
+          popRef.current = Math.min(1, popRef.current + Math.min(delta, 1 / 30) / POP_SECONDS)
+          jellyRef.current.scale.setScalar(Math.max(0.0001, easeOutBack(popRef.current)))
+          if (popRef.current === 1) onJellyIn?.()
+        }
+      } else {
+        jellyRef.current.position.lerp(jellyPos.current, 0.1)
+      }
       PATH.getPoint(Math.min(0.999, tJ + 0.008), nextJellyPos.current)
       vel.current.copy(nextJellyPos.current).sub(jellyPos.current)
       const speed = vel.current.length()
@@ -78,7 +115,7 @@ export default function ScrollManager({
   })
 
   return (
-    <group ref={jellyRef}>
+    <group ref={jellyRef} scale={0.0001}>
       <Jellyfish />
     </group>
   )
