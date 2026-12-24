@@ -70,7 +70,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             )}
           </div>
           <div className={styles.hero}>
-            {embedUrl
+            {project.videoLink && isVideo(project.videoLink)
+              // A film with sound, so it waits for a click instead of autoplaying muted
+              ? <video src={project.videoLink} poster={project.images[0]} controls playsInline preload="none" />
+              : embedUrl
               ? <iframe src={embedUrl} title={`${project.title} video`} allow="autoplay; fullscreen" />
               : <Media src={project.images[0]} alt={project.title} />}
           </div>

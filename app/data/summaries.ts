@@ -14,7 +14,7 @@ export const SUMMARIES: Record<string, ProjectSummary> = {
   'xr-mural': {
     slug: 'ar-scavenger-hunt',
     hardPart: "Making hand gestures feel natural in 3D. I spent weeks tuning hand tracking, anchor drift and how far away you could interact from.",
-    call: 'I built an iOS prototype first to nail the core interaction, then moved to visionOS and RealityKit.',
+    call: 'I built an iOS version first and tested it with 20+ people, then moved to visionOS and RealityKit.',
     result: 'People understood it immediately and spent time actually exploring.',
   },
   'project-atlas': {
@@ -32,7 +32,7 @@ export const SUMMARIES: Record<string, ProjectSummary> = {
   },
   'android-xr-hackathon': {
     slug: 'android-xr-hackathon',
-    hardPart: "Two days to build for AR glasses I'd never used before.",
+    hardPart: "Two days to build an AR sea creature experience for glasses I'd never used before.",
     call: 'I went back to AR fundamentals, without the guardrails of the tools I already knew.',
     result: 'I stopped asking which platform wins and started asking which problems each one solves best.',
     resultLabel: 'What I took from it',
@@ -42,7 +42,7 @@ export const SUMMARIES: Record<string, ProjectSummary> = {
     team: 'Cooper Queen and me, plus three actors',
     hardPart: "Making 180° video feel like you're really there, in a story that branches with every choice.",
     call: 'Each choice loads a different video through a JSON file, and the footage wraps around you on an inverted sphere.',
-    result: 'A Vision Pro date with endings that go from wholesome to stalker thriller. It has a page on itch.io.',
+    result: 'A Vision Pro date with 16 videos and 9 endings, from wholesome to stalker thriller.',
   },
   'band-together': {
     slug: 'band-together',
@@ -68,7 +68,7 @@ export const SUMMARIES: Record<string, ProjectSummary> = {
     team: 'Seven (three designers, three engineers and me)',
     hardPart: '3D-printed petals looked precise, but they were too slow to print and too heavy for the gantry.',
     call: 'We switched to foam petals, and one gantry behind the wall bumps each flower open instead of a servo per flower.',
-    result: 'Shown at Terra Labs Demo Day in December. You move your hand and the wall blooms.',
+    result: 'About 200 people came through at Terra Labs Demo Day. You move your hand and the wall blooms.',
   },
   'king-of-cards': {
     slug: 'king-of-cards',

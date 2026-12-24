@@ -43,11 +43,16 @@ export const ALL_PROJECTS: ProjectData[] = [
 - Hand-tracked projectile system: users physically aim and launch virtual planes to collect objects scattered through 3D space, with gesture-based pinch input and collision detection
 - Persistent message board anchored in the environment — 3D notes and emojis that stayed in place across sessions, so interaction layered up over time
 
-I was lead software engineer: built the gesture systems, world anchoring, collision mechanics, and spatial interaction design. Started with an iOS prototype to nail the core interaction before moving to visionOS/RealityKit, then spent weeks tuning hand tracking, anchor drift, and interaction distance until gestures felt natural in 3D space.
+I was lead software engineer: built the gesture systems, world anchoring, collision mechanics, and spatial interaction design. Started with an iOS version on TestFlight, with 20+ beta testers, to nail the core interaction before moving to visionOS/RealityKit, then spent weeks tuning hand tracking, anchor drift, and interaction distance until gestures felt natural in 3D space.
 
 People understood it immediately and spent time actually exploring, which was the real goal — not just "look, AR," but a space worth spending time in.`,
     category: 'xr',
-    images: ['https://i.imgur.com/GYQUbgI.jpeg'],
+    images: [
+      '/images/ar-scavenger-hunt-1.jpg',
+      '/images/ar-scavenger-hunt-2.jpg',
+      '/images/ar-scavenger-hunt-3.jpg',
+      'https://i.imgur.com/GYQUbgI.jpeg',
+    ],
     videoLink: 'https://drive.google.com/file/d/1aVZevfBlwn5YmrD-UzFcn5eZUmFh3FPB/view?usp=sharing',
     tags: ['visionOS', 'RealityKit', 'SwiftUI', 'Spatial Computing', 'Hand Tracking'],
     link: 'https://drive.google.com/file/d/1hY-z30uIEjuqdQ2V7aYT0V1oX2xZMI0o/view?usp=sharing',
@@ -100,7 +105,7 @@ Judges recognized it because it wasn't a data visualization — it was empathy t
     tags: ['Meta Quest', 'VR Design', 'Social Impact', 'Hackathon', 'Environmental Design'],
     link: 'https://devpost.com/software/operation-atlas-blaze-edition',
     position: [18, 2, -28],
-    year: 2025,
+    year: 2026,
     role: 'Project Lead, 3D Asset Design',
   },
   {
@@ -109,7 +114,9 @@ Judges recognized it because it wasn't a data visualization — it was empathy t
     shortDesc: 'Two-day AR spatial computing hackathon building for cutting-edge XREAL Project Aura glasses alongside engineers from Google, Qualcomm, Unity, and XREAL.',
     fullDesc: `Participated in the Android XR Hackathon in Long Beach (June 2026) — a two-day sprint building for XREAL Project Aura, next-gen AR glasses powered by Google.
 
-Two days working on hardware I'd never used before, alongside engineers from Google, Google DeepMind, Qualcomm, Unity, Unreal Engine, Godot Engine, Snapdragon, and XREAL. In the room: CEOs who've shaped AR, people who've been in the space for years, and people just getting started.
+I built an AR sea creature experience in Unity, where creatures roam freely around you and you pinch to catch them.
+
+It was two days working on hardware I'd never used before, alongside engineers from Google, Google DeepMind, Qualcomm, Unity, Unreal Engine, Godot Engine, Snapdragon, and XREAL. In the room: CEOs who've shaped AR, people who've been in the space for years, and people just getting started.
 
 What made it special wasn't the competition — it was hearing how differently everyone thinks about building for XR. Each perspective was a different bet on where spatial computing goes next.
 
@@ -126,7 +133,7 @@ Building for a platform I'd never touched forced me back to AR fundamentals with
     id: 'its-a-date',
     title: 'It\'s a Date!: VR Choose-Your-Own-Adventure',
     shortDesc: 'Immersive branching narrative on Apple Vision Pro where every choice changes the story (and the ending gets chaotic).',
-    fullDesc: `A 180° immersive video experience for Apple Vision Pro — you're dropped directly into a first-person date. Every choice branches the story. Some endings are wholesome. Some spiral into chaos. One inexplicably becomes a stalker thriller.
+    fullDesc: `A 180° immersive video experience for Apple Vision Pro — you're dropped directly into a first-person date. Every choice branches the story. There are 16 videos and 9 endings. Some are wholesome. Some spiral into chaos. One inexplicably becomes a stalker thriller.
 
 - Shot all footage on an Insta360 X4 for true 180° video
 - Built natively in SwiftUI/Xcode, branching entirely through a JSON architecture where each decision loads a different video path
@@ -142,7 +149,7 @@ VR storytelling isn't just film with a headset on — first-person changes what 
     tags: ['visionOS', 'SwiftUI', 'Immersive Video', 'Narrative Design', '180° Video'],
     link: 'https://azalani.itch.io/its-a-date',
     position: [16, 1, -40],
-    year: 2025,
+    year: 2026,
     role: 'Co-Designer & Developer',
   },
 
@@ -186,7 +193,13 @@ I led concept design, environment renders, and the spatial layout, plus wood fab
 
 Walk up, talk or sing or play something, and watch your own voice turn into color and motion in real time. People got it immediately, brought friends over, stayed to keep experimenting with it — which is the whole point of a feedback loop like this.`,
     category: 'installation',
-    images: ['https://i.imgur.com/3pb21td.jpeg'],
+    images: [
+      '/images/synesthesia-1.jpg',
+      '/images/synesthesia-2.jpg',
+      '/images/synesthesia-3.jpg',
+      '/images/synesthesia-4.jpg',
+      'https://i.imgur.com/3pb21td.jpeg',
+    ],
     tags: ['TouchDesigner', 'Audio-Reactive', 'Generative Visuals', 'Interactive Art', 'Real-time Systems'],
     link: 'https://www.canva.com/design/DAG3-GsJSmM/Kr-AhlUcaQyIfKWi4vpRWg/view',
     position: [-20, -3, -32],
@@ -233,7 +246,7 @@ I was Director of Internals and co-PM on Lumen — kept the club running while b
 - Instead of a servo per flower, a gantry on steel and aluminum rails travels behind the wall and "bumps" each flower open
 - Petals are foam wrapped in iridescent vinyl, lit from outside so they shimmer as they open, and the wall is framed in sculpted paper rock so it reads as a garden, not a board
 
-We showed it at Terra Labs Demo Day in December (the video is the gantry running behind the wall).
+We showed it at Terra Labs Demo Day in December (the video is the gantry running behind the wall), and about 200 people came through.
 
 I was the project manager for a team of seven (three designers, three engineers and me). I ran the schedule from concept to MVP to Demo Day, kept design and engineering making the same wall, and made the calls when we had to cut scope.
 
@@ -305,6 +318,7 @@ Most SaaS redesigns just make things look better. This one is about getting GPTf
 - Voice runs on OpenAI's GPT voice, with the goal of conversation that feels quick and natural
 - It only records when you say it can. No always-on listening, because privacy is the first thing that kills AI hardware
 - It works for any language, not just English
+- Hold something up and it teaches you the word for it, then the app keeps your words so you can practice them later
 - The bird runs off a regular USB charger
 
 Before building, we studied why Humane and Rabbit failed: they overpromised and the hardware magnified every unfinished feature. So our rule was to do one thing well (being someone dependable to talk to) and grow from there.
@@ -312,6 +326,7 @@ Before building, we studied why Humane and Rabbit failed: they overpromised and 
 I've worked on the direction, brand and business side: the name, the logo (a beak laid over the head), the competitive analysis, user interviews and the grant pitch. Built with Justin.`,
     category: 'research',
     images: ['/images/calios-1.jpg'],
+    videoLink: '/videos/calios-film.mp4',
     tags: ['Product Design', 'Voice AI', 'Hardware', 'Branding', 'User Research'],
     link: 'https://calios.co',
     position: [-6, 1, -60],

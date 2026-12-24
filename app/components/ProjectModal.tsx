@@ -171,7 +171,14 @@ export default function ProjectModal({
 
         <button onClick={onClose} style={closeBtnStyle} aria-label="Close">×</button>
 
-        {embedUrl ? (
+        {project.videoLink && isVideo(project.videoLink) ? (
+          <video
+            key={project.videoLink}
+            src={project.videoLink} poster={project.images[0]}
+            controls playsInline preload="none"
+            style={{ width: '100%', height: '380px', objectFit: 'contain', display: 'block', background: '#000' }}
+          />
+        ) : embedUrl ? (
           <iframe
             src={embedUrl}
             style={{ width: '100%', height: '380px', border: 'none', display: 'block' }}
