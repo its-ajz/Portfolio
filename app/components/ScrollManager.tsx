@@ -18,11 +18,11 @@ const PATH = new THREE.CatmullRomCurve3([
 
 const POP_SECONDS = 0.7
 
-// Where the jellyfish pops in: right of the About card, far enough back to see
-// the whole thing. (The path itself starts ~2 units from the lens, which fills
-// the screen.) Blends onto the path over the first HOME_BLEND of the scroll.
-const HOME_WIDE   = new THREE.Vector3(3.1, 2.9, 6)
-const HOME_NARROW = new THREE.Vector3(-0.8, 4.0, 4)
+// Where the jellyfish pops in, as an offset from the camera: big, and right of
+// the About card. It's relative to the camera so scrolling doesn't fly straight
+// through it. Blends onto the path over the first HOME_BLEND of the scroll.
+const HOME_WIDE   = new THREE.Vector3(1.9, -0.05, -4.8)
+const HOME_NARROW = new THREE.Vector3(-0.6, 0.75, -7.5)
 const HOME_BLEND  = 0.14
 
 // Overshoots past 1 and settles back, which is what makes it read as a "pop"
@@ -58,6 +58,7 @@ export default function ScrollManager({
   const camPos      = useRef(new THREE.Vector3())
   const camLook     = useRef(new THREE.Vector3())
   const jellyPos     = useRef(new THREE.Vector3())
+  const homePos      = useRef(new THREE.Vector3())
   const nextJellyPos = useRef(new THREE.Vector3())
   const vel          = useRef(new THREE.Vector3())
 
@@ -87,7 +88,8 @@ export default function ScrollManager({
     PATH.getPoint(tJ, jellyPos.current)
     if (t < HOME_BLEND) {
       const home = size.width > size.height ? HOME_WIDE : HOME_NARROW
-      jellyPos.current.lerp(home, 1 - THREE.MathUtils.smoothstep(t, 0, HOME_BLEND))
+      homePos.current.copy(camPos.current).add(home)
+      jellyPos.current.lerp(homePos.current, 1 - THREE.MathUtils.smoothstep(t, 0, HOME_BLEND))
     }
     jellyfishPos.current.copy(jellyPos.current)
 

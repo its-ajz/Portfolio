@@ -19,7 +19,7 @@ export type ProjectData = {
 
 export const ZONE_COLORS = {
   xr:           '#00E5FF',
-  installation: '#7B2FFF',
+  installation: '#B794FF',
   uiux:         '#1BFFD3',
   art:          '#FF2D9B',
   research:     '#FF6B35',
@@ -27,7 +27,7 @@ export const ZONE_COLORS = {
 
 export const ZONE_LABELS = [
   { label: 'XR & Spatial Computing', position: [18, 12, -20] as [number,number,number], color: '#00E5FF' },
-  { label: 'Installations',           position: [-18, 12, -24] as [number,number,number], color: '#7B2FFF' },
+  { label: 'Installations',           position: [-18, 12, -24] as [number,number,number], color: '#B794FF' },
   { label: 'UI / UX',                 position: [14, 10, -44] as [number,number,number], color: '#1BFFD3' },
   { label: 'Research & Other',        position: [2,  10, -58] as [number,number,number], color: '#FF6B35' },
 ]
