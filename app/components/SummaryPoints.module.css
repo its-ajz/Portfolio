@@ -1,0 +1,13 @@
+.facts { margin-bottom: 22px; }
+.facts > div { display: flex; gap: 12px; font-size: 15px; line-height: 1.6; }
+.facts dt { width: 44px; flex-shrink: 0; color: rgba(255, 255, 255, 0.55); }
+.facts dd { color: rgba(255, 255, 255, 0.9); }
+
+.stacked, .wide { display: grid; gap: 18px; }
+.stacked dt, .wide dt { color: var(--accent); font-size: 14px; margin-bottom: 4px; }
+.stacked dd, .wide dd { color: rgba(255, 255, 255, 0.9); font-size: 15px; line-height: 1.55; }
+
+@media (min-width: 860px) {
+  .wide { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .wide dd { font-size: 17px; }
+}

@@ -2,48 +2,10 @@
 
 import { useEffect, useState } from 'react'
 import { ProjectData, ZONE_COLORS, ALL_PROJECTS } from '../data/project'
+import { SUMMARIES } from '../data/summaries'
 import { useIsMobile } from '../hooks/useIsMobile'
-
-// fullDesc uses **word** for emphasis (written like markdown) but nothing
-// upstream ever parsed it, so paragraphs rendered the literal asterisks.
-// Splits on the marker pairs and renders the captured text as <strong>.
-function renderInlineBold(text: string) {
-  const parts = text.split(/(\*\*[^*]+\*\*)/g)
-  return parts.map((part, i) => {
-    if (part.startsWith('**') && part.endsWith('**')) {
-      return <strong key={i} style={{ color: 'rgba(255,255,255,0.85)', fontWeight: 600 }}>{part.slice(2, -2)}</strong>
-    }
-    return part
-  })
-}
-
-// fullDesc separates paragraphs with \n\n but "- item" lines within a
-// paragraph are single-\n-separated — HTML collapses bare \n to a space,
-// so a bullet block rendered as one <p> read as "- item1 - item2 - item3"
-// on one line instead of an actual list. Groups each paragraph's lines
-// into consecutive text-run / bullet-list segments so bullets render as a
-// real <ul>, including paragraphs that open with a label line before the
-// list (e.g. "What we built:\n- thing one\n- thing two").
-function splitIntoBlocks(para: string): Array<{ type: 'text' | 'list'; lines: string[] }> {
-  const blocks: Array<{ type: 'text' | 'list'; lines: string[] }> = []
-  for (const line of para.split('\n')) {
-    const isBullet = line.trim().startsWith('- ')
-    const last = blocks[blocks.length - 1]
-    if (last && last.type === (isBullet ? 'list' : 'text')) {
-      last.lines.push(line)
-    } else {
-      blocks.push({ type: isBullet ? 'list' : 'text', lines: [line] })
-    }
-  }
-  return blocks
-}
-
-function getEmbedUrl(link?: string): string | null {
-  if (!link) return null
-  const drive = link.match(/drive\.google\.com\/file\/d\/([^/?]+)/)
-  if (drive) return `https://drive.google.com/file/d/${drive[1]}/preview`
-  return null
-}
+import { getEmbedUrl, isVideo } from '../utils/media'
+import SummaryPoints from './SummaryPoints'
 
 export default function ProjectModal({
   project,
@@ -188,7 +150,7 @@ export default function ProjectModal({
     fontSize: '12px',
     letterSpacing: '0.05em',
     textDecoration: 'none',
-    fontFamily: 'system-ui, sans-serif',
+    fontFamily: 'var(--font-dm-sans), system-ui, sans-serif',
   }
 
   return (
@@ -207,7 +169,7 @@ export default function ProjectModal({
 
       <div onClick={(e) => e.stopPropagation()} style={panelStyle}>
 
-        <button onClick={onClose} style={closeBtnStyle}>×</button>
+        <button onClick={onClose} style={closeBtnStyle} aria-label="Close">×</button>
 
         {embedUrl ? (
           <iframe
@@ -217,7 +179,7 @@ export default function ProjectModal({
           />
         ) : (
           <div style={{ position: 'relative' }}>
-            {/\.(mp4|webm)$/i.test(project.images[imgIndex]) ? (
+            {isVideo(project.images[imgIndex]) ? (
               <video
                 key={project.images[imgIndex]}
                 src={project.images[imgIndex]}
@@ -283,7 +245,7 @@ export default function ProjectModal({
 
           <h2 style={{
             fontSize: '22px', fontWeight: 400, color: 'white',
-            marginBottom: '10px', fontFamily: 'system-ui, sans-serif',
+            marginBottom: '10px', fontFamily: 'var(--font-dm-sans), system-ui, sans-serif',
             letterSpacing: '0.02em',
           }}>
             {project.title}
@@ -291,47 +253,31 @@ export default function ProjectModal({
 
           <p style={{
             fontSize: '14px', color: 'rgba(255,255,255,0.6)',
-            marginBottom: '24px', lineHeight: 1.6, fontFamily: 'system-ui, sans-serif',
+            marginBottom: '24px', lineHeight: 1.6, fontFamily: 'var(--font-dm-sans), system-ui, sans-serif',
           }}>
             {project.shortDesc}
           </p>
 
           <div style={{ height: '1px', background: `${color}22`, marginBottom: '24px' }} />
 
-          {project.fullDesc.split('\n\n').map((para, i) => (
-            <div key={i} style={{ marginBottom: '16px' }}>
-              {splitIntoBlocks(para).map((block, j) =>
-                block.type === 'list' ? (
-                  <ul key={j} style={{
-                    margin: j === 0 ? '0 0 0 20px' : '8px 0 0 20px',
-                    padding: 0,
-                    fontSize: '13px', color: 'rgba(255,255,255,0.55)',
-                    lineHeight: 1.75, fontFamily: 'system-ui, sans-serif',
-                  }}>
-                    {block.lines.map((line, k) => (
-                      <li key={k} style={{ marginBottom: '4px' }}>
-                        {renderInlineBold(line.trim().replace(/^- /, ''))}
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p key={j} style={{
-                    fontSize: '13px', color: 'rgba(255,255,255,0.55)',
-                    lineHeight: 1.75, margin: j === 0 ? 0 : '8px 0 0',
-                    fontFamily: 'system-ui, sans-serif',
-                  }}>
-                    {renderInlineBold(block.lines.join(' '))}
-                  </p>
-                )
-              )}
-            </div>
-          ))}
+          <div style={{ marginBottom: '24px' }}>
+            <SummaryPoints project={project} />
+          </div>
 
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+          {/* New tab, so you don't lose your place in the 3D scene */}
+          <a
+            href={`/${SUMMARIES[project.id].slug}`} target="_blank" rel="noopener"
+            style={{ ...viewLinkStyle, background: color, color: '#020818', fontWeight: 500 }}
+          >
+            Read the full story
+          </a>
           {project.link && (
             <a href={project.link} target="_blank" rel="noopener noreferrer" style={viewLinkStyle}>
               View Project →
             </a>
           )}
+          </div>
 
         </div>
       </div>
