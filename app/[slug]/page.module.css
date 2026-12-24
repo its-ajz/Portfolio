@@ -21,6 +21,7 @@
 
 .gallery { display: flex; flex-wrap: wrap; gap: 16px; }
 .gallery > * { height: 380px; width: auto; min-width: 0; max-width: 100%; flex: 1 1 auto; object-fit: cover; border-radius: 14px; }
+.gallery > video { object-fit: contain; background: #050f23; }
 .single > * { width: 100%; max-height: 80vh; display: block; object-fit: contain; border-radius: 14px; }
 
 .story { max-width: 660px; padding: 48px 0 72px; }
